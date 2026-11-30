@@ -1156,6 +1156,7 @@ function applyLanguage(lang){
  if(typeof render==="function"&&data.length)render();
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b)applyLanguage(b.dataset.lang)});
+applyLanguage(currentLang);
 
 
 function esc(value) {
@@ -1164,16 +1165,16 @@ function esc(value) {
   }[c]));
 }
 function priceLabel(value) {
-  if (value === null || value === undefined || value === "") return "Price on request";
+  if (value === null || value === undefined || value === "") return tr("priceRequest");
   const n = Number(String(value).replace(/[^0-9.]/g, ""));
   return Number.isFinite(n) && n > 0 ? "From RM " + n.toLocaleString("en-MY") : esc(value);
 }
 
 function projectCardMarkup(x){
  return '<article class="card" data-project-id="'+esc(x.id)+'"><div class="photo">'+(x.photos?.[0]?'<img src="'+esc(x.photos[0])+'" alt="'+esc(x.n)+'" loading="lazy">':'<div class="photoFallback"></div>')+
- '<div class="cardOverlay"><div class="cardPrimaryInfo"><div class="cardArea">'+esc(x.a||"Kuala Lumpur")+'</div><h3 class="cardName">'+esc(x.n)+'</h3><div class="cardStarting">Starting from <strong>'+priceLabel(x.p).replace(/^From /,"")+'</strong></div></div>'+(x.usp?'<div class="cardUSP">'+esc(x.usp)+'</div>':'')+'</div><div class="cardShade"></div></div>'+
+ '<div class="cardOverlay"><div class="cardPrimaryInfo"><div class="cardArea">'+esc(x.a||"Kuala Lumpur")+'</div><h3 class="cardName">'+esc(x.n)+'</h3><div class="cardStarting">'+tr("starting")+' <strong>'+priceLabel(x.p).replace(/^From /,"")+'</strong></div></div>'+(x.usp?'<div class="cardUSP">'+esc(x.usp)+'</div>':'')+'</div><div class="cardShade"></div></div>'+
  '<div class="body"><div class="projectExpand">'+(x.desc?'<p>'+esc(x.desc)+'</p>':'<p>Discover more about this development, including its features, layouts and availability.</p>')+(x.d?'<p style="color:#d0ad72;font-size:11px;letter-spacing:.5px">DEVELOPER · '+esc(x.d)+'</p>':'')+'<div>'+(x.tags||[]).map(v=>'<span class="pill">'+esc(v)+'</span>').join('')+'</div></div>'+
- '<div class="projectCardActions"><button type="button" class="learnBtn" data-action="expand">LEARN MORE +</button><button type="button" class="viewBtn" data-action="view">VIEW PROJECT ↗</button></div></div></article>';
+ '<div class="projectCardActions"><button type="button" class="learnBtn" data-action="expand">'+tr("learnMore")+'</button><button type="button" class="viewBtn" data-action="view">'+tr("viewProject")+'</button></div></div></article>';
 }
 function numericPrice(value){
  if(value===null||value===undefined||value==="")return Infinity;
@@ -1207,7 +1208,7 @@ function render(){
   return an-bn||a.n.localeCompare(b.n);
  });
  const byPrice=[...filtered].sort((a,b)=>numericPrice(a.p)-numericPrice(b.p)||a.n.localeCompare(b.n));
- $("count").textContent=filtered.length+" published projects";
+ $("count").textContent=filtered.length+" "+tr("published");
  fillInfiniteRail("featuredCards",byFeature);
  fillInfiniteRail("moreCards",byPrice);
 }
